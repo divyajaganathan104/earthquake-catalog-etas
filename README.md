@@ -18,3 +18,29 @@ Fit the ETAS model to each catalog using maximum likelihood (2014-2017):
 Generate conditional forecasts for 1-day and 7-day intervals for 2018-2021.
 Compare every forecast to the original catalog using forecast / actual, log-likelihood, and RMSE.
 Calculate 95% intervals by resampling 4-week blocks 2,000 times.
+
+# How To Run:
+Start here: open `aftershock_etas_study.m` in MATLAB. It is the main (and only) program.
+
+Requires MATLAB. No toolboxes are needed.
+
+1. Click the green Code button, then Download ZIP, and unzip it.
+2. Open the unzipped folder in MATLAB. Keep `aftershock_etas_study.m` and `socal_M25_2010_2025.csv` in the same folder.
+3. In the Command Window, run:
+
+```matlab
+aftershock_etas_study('smoke')   % short check, about 1 minute
+aftershock_etas_study            % main analysis, about 7 minutes
+```
+
+Each run saves a results CSV, four figures (PNG), and a checkpoint file. If a run is interrupted, running the same command again reuses the finished fits.
+
+
+| File                      | Contents         |
+| `aftershock_etas_study.m` | **Main program** |
+| `socal_M25_2010_2025.csv` | USGS catalog, M >= 2.5, 2010-2025 |
+| `results_quick.csv` | Results from the main analysis |
+| `fig1_effect_quick.png` | Forecast ratio and log-likelihood vs. missing earthquakes (%) |
+| `fig2_pred_vs_obs_quick.png` | Forecasted vs. actual weekly earthquake count |
+| `fig3_timeline_quick.png` | Weekly earthquake count vs. time (2018-2021) |
+| `fig4_parameters_quick.png` | ETAS model parameters vs. missing earthquakes (%) |
